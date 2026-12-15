@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>童思源 | Siyuan Tong — Nanjing University</title>
+  <meta name="description" content="Siyuan Tong (童思源), M.S. Student at School of Computer Science, Nanjing University. Research in AI Infrastructure, Efficient LLM &amp; On-Device MoE Serving, and Kernel Engineering." />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body data-lang="zh">
+  <div class="container">
+    <nav class="topbar" aria-label="Primary Navigation">
+      <div class="nav-links">
+        <a href="#publications"><span data-zh>论文发表</span><span data-en>Publications</span></a>
+        <a href="#projects"><span data-zh>系统与开源项目</span><span data-en>Systems &amp; Projects</span></a>
+        <a href="#education"><span data-zh>教育背景</span><span data-en>Education</span></a>
+        <a href="#honors"><span data-zh>荣誉奖项</span><span data-en>Honors</span></a>
+        <a href="#skills"><span data-zh>技术栈</span><span data-en>Skills</span></a>
+      </div>
+      <button type="button" class="lang-btn" id="langToggle" aria-label="Switch Language">
+        <span data-zh>English</span><span data-en>中文</span>
+      </button>
+    </nav>
+
+    <header class="profile">
+      <div class="profile-main">
+        <h1 class="name-title">
+          <span data-zh>童思源 <span class="name-sub">Siyuan Tong</span></span>
+          <span data-en>Siyuan Tong <span class="name-sub">童思源</span></span>
+        </h1>
+
+        <p class="affiliation" data-zh>
+          南京大学 计算机学院 · 硕士研究生（2026 级）
+        </p>
+        <p class="affiliation" data-en>
+          M.S. Student in Computer Science, Nanjing University (2026 – Present)
+        </p>
+
+        <p class="interests" data-zh>
+          <strong>研究方向：</strong>AI 系统基础设施（AI Infra）、大模型低延迟服务与端侧 MoE 流式推理、异构算子优化（ARM / GPU / NPU）、智能体系统
+        </p>
+        <p class="interests" data-en>
+          <strong>Research Interests:</strong> AI Infrastructure, Low-Latency LLM Serving &amp; On-Device MoE Streaming Inference, Heterogeneous Kernel Optimization (ARM / GPU / NPU), Agent Systems
+        </p>
+
+        <div class="contact-links">
+          <a href="mailto:siyuantong@smail.nju.edu.cn">Email: siyuantong@smail.nju.edu.cn</a>
+          <span class="contact-sep">/</span>
+          <a href="https://github.com/ackerm0n" target="_blank" rel="noopener">GitHub</a>
+          <span class="contact-sep">/</span>
+          <a href="https://modelscope.cn/profile/donk996" target="_blank" rel="noopener">ModelScope</a>
+          <span class="contact-sep">/</span>
+          <a href="https://orcid.org/0009-0001-7624-1228" target="_blank" rel="noopener">ORCID</a>
+        </div>
+      </div>
+
+      <img src="assets/avatar.jpg" alt="Siyuan Tong" class="profile-photo" />
+    </header>
+
+    <p class="bio" data-zh>
+      我是南京大学计算机学院硕士一年级研究生（本科毕业于南京大学计算机学院）。我的研究与工程实践聚焦于<strong>受限存储与异构算力下的高效大模型推理系统</strong>——涵盖手机端侧 30B 级稀疏 MoE 模型的闪存流式调度与低比特 SIMD/LUT 算子设计、消费级多卡 PCIe 服务器的专家并行通信优化，以及面向昇腾 NPU 与 Hopper GPU 集群的 vLLM 低延迟推理加速。
+    </p>
+    <p class="bio" data-en>
+      I am a first-year M.S. student at the School of Computer Science, Nanjing University, where I also received my B.S. degree in Computer Science. My research focuses on <strong>systems and kernel optimization for efficient LLM inference across constrained memory and heterogeneous hardware</strong>—spanning flash-streamed 30B-scale sparse MoE inference and low-bit ARM SIMD/LUT kernels on smartphones, PCIe-aware MoE expert parallelism on commodity GPUs, and commercial low-latency vLLM serving on Ascend NPUs and Hopper GPU clusters.
+    </p>
+
+    <section id="publications">
+      <h2><span data-zh>论文发表</span><span data-en>Publications</span></h2>
+
+      <div class="item">
+        <div class="item-header">
+          <div class="item-title">
+            <span class="venue-badge">APNet 2026</span>
+            Rethinking MoE Routing for Commodity GPUs
+          </div>
+          <div class="item-meta"><span data-zh>CCF-C · 已录用</span><span data-en>CCF-C · Accepted</span></div>
+        </div>
+        <div class="item-subtitle" data-zh>
+          <strong>童思源（学生一作）</strong> 等 · <em>Asia-Pacific Workshop on Networking (APNet 2026)</em>
+        </div>
+        <div class="item-subtitle" data-en>
+          <strong>Siyuan Tong (First Student Author)</strong>, et al. · <em>Asia-Pacific Workshop on Networking (APNet 2026)</em>
+        </div>
+        <ul data-zh>
+          <li>针对消费级 PCIe 多卡服务器上专家并行（Expert Parallelism）的跨卡通信瓶颈开展系统剖析，发现 MoE 路由器相近排名专家之间具备高度可替代性（Neighbor-Rank Expert Substitutability）。</li>
+          <li>设计面向 PCIe 拓扑的近邻排名本地路由替代策略与高效稀疏前向执行后端，将更多 Token 流量留在本地 GPU，显著削减跨卡 PCIe 数据传输与端到端推理延迟。</li>
+        </ul>
+        <ul data-en>
+          <li>Profiled expert-parallel MoE inference on commodity PCIe multi-GPU servers and identified neighbor-rank expert substitutability across router rankings.</li>
+          <li>Designed a locality-aware routing strategy paired with a custom sparse forwarding backend tailored to PCIe interconnects, substantially reducing cross-GPU PCIe transfers and end-to-end latency.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="projects">
+      <h2><span data-zh>核心系统与开源项目</span><span data-en>Selected Systems &amp; Open-Source Projects</span></h2>
+
+      <div class="item">
+        <div class="item-header">
+          <div class="item-title" data-zh>端侧 30B 稀疏 MoE 大模型闪存流式推理与低比特算子引擎</div>
+          <div class="item-title" data-en>On-Device 30B Sparse MoE Flash-Streaming Runtime &amp; Low-Bit Kernel Engine</div>
+          <div class="item-meta">2026</div>
+        </div>
+        <div class="item-subtitle" data-zh>C++ / ARMv9 NEON &amp; I8MM / Linux O_DIRECT Storage Stack / llama.cpp 深度定制</div>
+        <div class="item-subtitle" data-en>C++ / ARMv9 NEON &amp; I8MM / Linux O_DIRECT Storage Stack / Custom llama.cpp Runtime</div>
+        <ul data-zh>
+          <li><strong>受限内存端侧流式架构：</strong>在商用智能手机（骁龙旗舰移动平台）上以受限专家缓存池预算流畅部署并运行 <strong>30B 级稀疏 MoE 大模型</strong>，通过 UFS 闪存按需流式加载突破端侧内存上限，实现低延迟流畅解码且全程 0 次 Decode Major Page Fault。</li>
+          <li><strong>连续专家存储与零双缓存 I/O 管线：</strong>将单专家 Gate/Up/Down 三矩阵重排为 4 KB 页对齐的 Expert-Major 连续块，结合 <code>O_DIRECT</code> + <code>pread</code> 绕过系统页缓存污染；构建 Prefill 分层双缓冲与 Decode 统一专家池交接、衰减热度层配额淘汰，以及预测/准入/真实需求三账本分离的前瞻预取与离线轨迹回放仿真器。</li>
+          <li><strong>激活校准低比特量化与无损 SIMD/LUT 算子：</strong>基于大规模真实激活 Token 完成超低比特与混合精度校准；定制逐位精确对齐（Bit-Exact）的 ARM NEON 单 Token 重建算子、Gate/Up 共享输入量化与 LUT 查表内核、多 Token I8MM Prefill Panel 及动态行窃取调度，建立锁频温控与 Perfetto 硬件轨迹对齐的 ABBA 评测基准。</li>
+        </ul>
+        <ul data-en>
+          <li><strong>Memory-Bounded Edge MoE Streaming:</strong> Built a flash-streamed C++ inference runtime deploying a <strong>30B-scale sparse MoE LLM</strong> on a commodity Android smartphone under a tight expert RAM cache budget, achieving fluent low-latency decoding with zero decode major page faults.</li>
+          <li><strong>Contiguous Expert Layout &amp; Direct I/O Pipeline:</strong> Repacked per-expert Gate/Up/Down tensors into 4 KB page-aligned expert-major chunks read via <code>O_DIRECT</code> / <code>pread</code> to eliminate OS page-cache double buffering; built double-buffered prefill-to-decode unified pool handoff, decay-hotness cache eviction, bounded-inflight cross-layer prefetching with split prediction/admission/demand accounting, and trace-driven offline cache simulation.</li>
+          <li><strong>Calibrated Low-Bit Quantization &amp; Bit-Exact ARM Kernels:</strong> Developed activation-weighted calibration for ultra-low-bit and mixed-precision experts; engineered bit-exact ARMv9 NEON / I8MM / T-MAC LUT kernels (shared Gate/Up activation quantization &amp; LUT reuse, multi-token I8MM prefill panels, dynamic row-stealing thread scheduling) verified under frequency-locked Perfetto ABBA benchmarks.</li>
+        </ul>
+      </div>
+
+      <div class="item">
+        <div class="item-header">
+          <div class="item-title" data-zh>昇腾 NPU 环境下基于 vLLM 的低延迟推理加速与融合稀疏注意力算子</div>
+          <div class="item-title" data-en>Commercial Low-Latency vLLM Serving &amp; Fused Sparse Attention on Ascend NPUs</div>
+          <div class="item-meta">2025 – 2026</div>
+        </div>
+        <div class="item-subtitle" data-zh>vLLM-Ascend / Huawei CANN 算子开发 / 商业化生产落地</div>
+        <div class="item-subtitle" data-en>vLLM-Ascend / Huawei CANN Kernel Engineering / Commercially Deployed</div>
+        <ul data-zh>
+          <li>面向昇腾 NPU 推理部署场景构建端到端 vLLM 低延迟服务系统，围绕长文本 Prefill 注意力计算、Paged-KV 直接访存与推理路径调度开销进行全链路剖析与优化。</li>
+          <li>设计并开源基于 CANN 的融合稀疏注意力扩展算子（支持直读 Paged-KV 缓存与自适应回退），结合 FlashAttention 与 Token Pruning 显著降低首 Token 延迟（TTFT）与无效访存，方案已完成商业化交付落地。</li>
+        </ul>
+        <ul data-en>
+          <li>Built and profiled an end-to-end low-latency vLLM serving stack on Huawei Ascend NPUs, optimizing long-context prefill attention, paged-KV memory access, and scheduling overhead.</li>
+          <li>Developed open-source fused CANN sparse attention kernels with direct paged-KV access and adaptive fallback, integrating FlashAttention and Token Pruning for commercial production deployment.</li>
+        </ul>
+        <div class="item-links">
+          <a href="https://github.com/ackerm0n/Sparse-attention-op-for-Ascend-NPU-" target="_blank" rel="noopener">[Code: Sparse-Attention-Ascend]</a>
+          <a href="https://github.com/ackerm0n/liantongvllm" target="_blank" rel="noopener">[Code: Long-Context vLLM]</a>
+          <a href="https://github.com/ackerm0n/vllm-trianglemix" target="_blank" rel="noopener">[Code: vLLM-TriangleMix]</a>
+        </div>
+      </div>
+
+      <div class="item">
+        <div class="item-header">
+          <div class="item-title" data-zh>8×H200 单请求极低延迟 325B 稀疏 MoE 推理优化（九坤投资 × IQuest 总决赛第 8 名）</div>
+          <div class="item-title" data-en>Ultra-Low-Latency 325B Sparse MoE Serving on 8×H200 (8th Place, Ubiquant × IQuest National Finals)</div>
+          <div class="item-meta">2026.12</div>
+        </div>
+        <div class="item-subtitle" data-zh>Hopper GPU / vLLM 插件与自定义 CUDA/Triton 算子 / MTP 投机解码</div>
+        <div class="item-subtitle" data-en>Hopper GPU / vLLM Custom Kernels / MTP Speculative Decoding</div>
+        <ul data-zh>
+          <li>针对 325B 稀疏 MoE 模型（IQuest-Q1，88 层 256 专家选 Top-8，混合全局与滑窗注意力）在 <code>max_inflight ≤ 2</code> 极低并发硬约束下的显存带宽与每步 176 次跨卡同步瓶颈，完成深度推理插件、MTP 投机解码协同与多 Agent 自动化评测工作流构建，获<strong>全国总决赛第 8 名</strong>（北京现场决赛）。</li>
+        </ul>
+        <ul data-en>
+          <li>Optimized <code>max_inflight ≤ 2</code> ultra-low-latency serving for a 325B sparse MoE reasoning model (IQuest-Q1, 88 layers, 256 experts Top-8, hybrid Full/Sliding-Window Attention + MTP speculative decoding) on an 8×H200 NVSwitch node, winning <strong>8th Place in the National Finals</strong> (Beijing).</li>
+        </ul>
+      </div>
+
+      <div class="item">
+        <div class="item-header">
+          <div class="item-title" data-zh>多通道脑电信号癫痫发作检测系统</div>
+          <div class="item-title" data-en>Multichannel EEG Seizure Detection &amp; Edge Medical Application</div>
+          <div class="item-meta">2025</div>
+        </div>
+        <ul data-zh>
+          <li>构建融合多尺度 CNN 与注意力机制的多通道脑电（EEG）时序特征提取与发作期分类模型，并将推理服务集成至微信小程序形成“自动分析—在线咨询—紧急联络”闭环。</li>
+        </ul>
+        <ul data-en>
+          <li>Built a CNN and attention-based multichannel EEG classifier for seizure-phase detection and deployed the inference pipeline into a WeChat Mini Program for end-to-end patient monitoring.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="education">
+      <h2><span data-zh>教育背景</span><span data-en>Education</span></h2>
+
+      <div class="item">
+        <div class="item-header">
+          <div class="item-title">
+            <span data-zh>南京大学 · 计算机学院</span>
+            <span data-en>Nanjing University, School of Computer Science</span>
+          </div>
+          <div class="item-meta">2026.09 – <span data-zh>至今</span><span data-en>Present</span></div>
+        </div>
+        <div class="item-subtitle" data-zh>计算机科学与技术 · 硕士研究生</div>
+        <div class="item-subtitle" data-en>M.S. Student in Computer Science</div>
+      </div>
+
+      <div class="item">
+        <div class="item-header">
+          <div class="item-title">
+            <span data-zh>南京大学 · 计算机学院</span>
+            <span data-en>Nanjing University, School of Computer Science</span>
+          </div>
+          <div class="item-meta">2022.09 – 2026.06</div>
+        </div>
+        <div class="item-subtitle" data-zh>计算机科学与技术 · 工学学士 · 核心课程：操作系统、编译原理、计算机网络、数据库系统</div>
+        <div class="item-subtitle" data-en>B.S. in Computer Science · Core Coursework: Operating Systems, Compilers, Computer Networks, Databases</div>
+      </div>
+    </section>
+
+    <section id="honors">
+      <h2><span data-zh>荣誉与竞赛获奖</span><span data-en>Honors &amp; Awards</span></h2>
+      <ul class="compact-list" data-zh>
+        <li><strong>2026</strong> — APNet 2026（CCF-C）学术论文录用（学生第一作者）</li>
+        <li><strong>2026</strong> — 九坤投资 × IQuest 325B 大模型推理加速挑战赛 总决赛第 8 名</li>
+        <li><strong>2026</strong> — 华为软件精英挑战赛 三等奖</li>
+        <li><strong>2026</strong> — Agentic4Systems Hackathon 三等奖</li>
+        <li><strong>2026</strong> — 书生·国智科探挑战赛 优秀作品奖、社区共创奖</li>
+        <li><strong>2025</strong> — 南京大学人民奖学金 二等奖（2023、2024 连续获南京大学人民奖学金三等奖）</li>
+        <li><strong>2025</strong> — 全国大学生物联网设计竞赛 二等奖</li>
+        <li><strong>2024</strong> — 华为 ASKO3 优秀智能助手奖</li>
+      </ul>
+      <ul class="compact-list" data-en>
+        <li><strong>2026</strong> — Accepted Paper at APNet 2026 (CCF-C), First Student Author</li>
+        <li><strong>2026</strong> — 8th Place in National Finals, Ubiquant × IQuest 325B LLM Inference Optimization Challenge</li>
+        <li><strong>2026</strong> — Third Prize, Huawei Software Elite Challenge</li>
+        <li><strong>2026</strong> — Third Prize, Agentic4Systems Hackathon</li>
+        <li><strong>2026</strong> — Outstanding Project Award &amp; Community Co-Creation Award, InternLM Science Discovery Challenge</li>
+        <li><strong>2025</strong> — Nanjing University People's Scholarship, Second Prize (Third Prize in 2023 &amp; 2024)</li>
+        <li><strong>2025</strong> — Second Prize, National IoT Design Competition</li>
+        <li><strong>2024</strong> — Huawei ASKO3 Outstanding AI Assistant Award</li>
+      </ul>
+    </section>
+
+    <section id="skills">
+      <h2><span data-zh>专业技能</span><span data-en>Technical Skills</span></h2>
+      <div class="skill-grid">
+        <div class="skill-label"><span data-zh>编程语言</span><span data-en>Languages</span></div>
+        <div>C++, C, Rust, Python, Java</div>
+
+        <div class="skill-label"><span data-zh>推理系统</span><span data-en>LLM Systems</span></div>
+        <div data-zh><code>llama.cpp</code>（GGUF / 受限内存 MoE 专家流式运行时）、<code>vLLM</code> / <code>vLLM-Ascend</code>、MoE 路由与缓存预取调度、投机解码、模型低比特量化（PTQ / QAT）</div>
+        <div data-en><code>llama.cpp</code> (GGUF / memory-bounded MoE streaming runtimes), <code>vLLM</code> / <code>vLLM-Ascend</code>, MoE routing &amp; cache/prefetch scheduling, speculative decoding, low-bit quantization (PTQ / QAT)</div>
+
+        <div class="skill-label"><span data-zh>算子与底层</span><span data-en>Kernels &amp; I/O</span></div>
+        <div data-zh>ARMv9 NEON / I8MM / T-MAC LUT 查表算子、昇腾 CANN 算子融合、CUDA / Triton、Linux 存储栈（<code>mmap</code> / <code>preadv</code> / <code>O_DIRECT</code>）、Perfetto / Simpleperf 性能剖析</div>
+        <div data-en>ARMv9 NEON / I8MM / T-MAC LUT kernels, Ascend CANN fused kernels, CUDA / Triton, Linux storage I/O (<code>mmap</code> / <code>preadv</code> / <code>O_DIRECT</code>), Perfetto / Simpleperf profiling</div>
+      </div>
+    </section>
+
+    <footer>
+      <div>© 2026 Siyuan Tong (童思源) · Nanjing University</div>
+      <div><span data-zh>最近更新：2026 年 12 月</span><span data-en>Last updated: December 2026</span></div>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      var body = document.body;
+      var btn = document.getElementById("langToggle");
+      var params = new URLSearchParams(window.location.search);
+      var saved = params.get("lang") || localStorage.getItem("site_lang");
+      if (saved === "en" || saved === "zh") {
+        body.setAttribute("data-lang", saved);
+        document.documentElement.lang = saved === "en" ? "en" : "zh-CN";
+      }
+      btn.addEventListener("click", function () {
+        var next = body.getAttribute("data-lang") === "zh" ? "en" : "zh";
+        body.setAttribute("data-lang", next);
+        document.documentElement.lang = next === "en" ? "en" : "zh-CN";
+        try { localStorage.setItem("site_lang", next); } catch (e) {}
+      });
+    })();
+  </script>
+</body>
+</html>
