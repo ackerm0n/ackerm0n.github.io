@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>童思源 | Siyuan Tong — Nanjing University</title>
-  <meta name="description" content="Siyuan Tong (童思源), M.S. Student at School of Computer Science, Nanjing University. Research in AI Infrastructure, Efficient LLM &amp; On-Device MoE Serving, and Kernel Engineering." />
+  <meta name="description" content="Siyuan Tong (童思源), M.S. Student at School of Computer Science, Nanjing University. Research in AI Infrastructure, Efficient LLM &amp; On-Device MoE Serving, and Kernel/Communication Optimization." />
   <link rel="stylesheet" href="style.css" />
 </head>
 <body data-lang="zh">
@@ -12,10 +12,10 @@
     <nav class="topbar" aria-label="Primary Navigation">
       <div class="nav-links">
         <a href="#publications"><span data-zh>论文发表</span><span data-en>Publications</span></a>
-        <a href="#projects"><span data-zh>系统与开源项目</span><span data-en>Systems &amp; Projects</span></a>
+        <a href="#projects"><span data-zh>核心系统与开源项目</span><span data-en>Selected Projects</span></a>
         <a href="#education"><span data-zh>教育背景</span><span data-en>Education</span></a>
         <a href="#honors"><span data-zh>荣誉奖项</span><span data-en>Honors</span></a>
-        <a href="#skills"><span data-zh>技术栈</span><span data-en>Skills</span></a>
+        <a href="#skills"><span data-zh>专业技能</span><span data-en>Skills</span></a>
       </div>
       <button type="button" class="lang-btn" id="langToggle" aria-label="Switch Language">
         <span data-zh>English</span><span data-en>中文</span>
@@ -37,10 +37,10 @@
         </p>
 
         <p class="interests" data-zh>
-          <strong>研究方向：</strong>AI 系统基础设施（AI Infra）、大模型低延迟服务与端侧 MoE 流式推理、异构算子优化（ARM / GPU / NPU）、智能体系统
+          <strong>研究方向：</strong>AI 系统基础设施（AI Infra）、端侧与消费级多卡大模型推理系统、MoE 闪存流式调度与算子/通信优化
         </p>
         <p class="interests" data-en>
-          <strong>Research Interests:</strong> AI Infrastructure, Low-Latency LLM Serving &amp; On-Device MoE Streaming Inference, Heterogeneous Kernel Optimization (ARM / GPU / NPU), Agent Systems
+          <strong>Research Interests:</strong> AI Infrastructure, On-Device &amp; Commodity-GPU LLM Serving, Flash-Aware MoE Streaming, Kernel &amp; Communication Optimization
         </p>
 
         <div class="contact-links">
@@ -58,37 +58,65 @@
     </header>
 
     <p class="bio" data-zh>
-      我是南京大学计算机学院硕士一年级研究生（本科毕业于南京大学计算机学院）。我的研究与工程实践聚焦于<strong>受限存储与异构算力下的高效大模型推理系统</strong>——涵盖手机端侧 30B 级稀疏 MoE 模型的闪存流式调度与低比特 SIMD/LUT 算子设计、消费级多卡 PCIe 服务器的专家并行通信优化，以及面向昇腾 NPU 与 Hopper GPU 集群的 vLLM 低延迟推理加速。
+      我是南京大学计算机学院本硕（2026 级研一），深耕<strong>大模型推理系统</strong>、<strong>端侧模型训推 Infra</strong>与<strong>底层算子/通信优化</strong>。研究与工程实践覆盖手机端侧受限内存与 UFS 闪存上的 30B 级稀疏 MoE 流式解码引擎、消费级多卡 PCIe/NUMA 服务器的专家并行通信加速，以及面向昇腾 NPU 与 Hopper GPU 集群的 vLLM 低延迟推理系统。
     </p>
     <p class="bio" data-en>
-      I am a first-year M.S. student at the School of Computer Science, Nanjing University, where I also received my B.S. degree in Computer Science. My research focuses on <strong>systems and kernel optimization for efficient LLM inference across constrained memory and heterogeneous hardware</strong>—spanning flash-streamed 30B-scale sparse MoE inference and low-bit ARM SIMD/LUT kernels on smartphones, PCIe-aware MoE expert parallelism on commodity GPUs, and commercial low-latency vLLM serving on Ascend NPUs and Hopper GPU clusters.
+      I am a first-year M.S. student (B.S. &amp; M.S.) at the School of Computer Science, Nanjing University, focusing on <strong>efficient LLM inference systems</strong>, <strong>on-device training &amp; serving infrastructure</strong>, and <strong>kernel/communication optimization</strong>. My work spans flash-aware 30B-scale sparse MoE decoding on commodity smartphones, PCIe/NUMA-aware expert-parallel serving on commodity multi-GPU servers, and commercial low-latency vLLM deployments on Ascend NPUs and Hopper GPU clusters.
     </p>
 
     <section id="publications">
-      <h2><span data-zh>论文发表</span><span data-en>Publications</span></h2>
+      <h2><span data-zh>论文发表与在投成果</span><span data-en>Publications &amp; Manuscripts</span></h2>
 
       <div class="item">
         <div class="item-header">
           <div class="item-title">
-            <span class="venue-badge">APNet 2026</span>
+            <span class="venue-badge">ACM APNet 2026</span>
             Rethinking MoE Routing for Commodity GPUs
           </div>
           <div class="item-meta"><span data-zh>CCF-C · 已录用</span><span data-en>CCF-C · Accepted</span></div>
         </div>
         <div class="item-subtitle" data-zh>
-          <strong>童思源（学生一作）</strong> 等 · <em>Asia-Pacific Workshop on Networking (APNet 2026)</em>
+          <strong>童思源（学生第一作者）</strong> 等 · <em>Asia-Pacific Workshop on Networking (APNet 2026)</em>
         </div>
         <div class="item-subtitle" data-en>
           <strong>Siyuan Tong (First Student Author)</strong>, et al. · <em>Asia-Pacific Workshop on Networking (APNet 2026)</em>
         </div>
-        <ul data-zh>
-          <li>针对消费级 PCIe 多卡服务器上专家并行（Expert Parallelism）的跨卡通信瓶颈开展系统剖析，发现 MoE 路由器相近排名专家之间具备高度可替代性（Neighbor-Rank Expert Substitutability）。</li>
-          <li>设计面向 PCIe 拓扑的近邻排名本地路由替代策略与高效稀疏前向执行后端，将更多 Token 流量留在本地 GPU，显著削减跨卡 PCIe 数据传输与端到端推理延迟。</li>
-        </ul>
-        <ul data-en>
-          <li>Profiled expert-parallel MoE inference on commodity PCIe multi-GPU servers and identified neighbor-rank expert substitutability across router rankings.</li>
-          <li>Designed a locality-aware routing strategy paired with a custom sparse forwarding backend tailored to PCIe interconnects, substantially reducing cross-GPU PCIe transfers and end-to-end latency.</li>
-        </ul>
+      </div>
+
+      <div class="item">
+        <div class="item-header">
+          <div class="item-title">
+            <span class="venue-badge">CCF-A · Under Review</span>
+            <span data-zh>端侧超大稀疏模型高效推理系统（第一作者在投）</span>
+            <span data-en>Efficient On-Device Serving System for Large Sparse Models (First Author)</span>
+          </div>
+          <div class="item-meta"><span data-zh>CCF-A 类国际顶会在投</span><span data-en>CCF-A Conference</span></div>
+        </div>
+        <div class="item-links">
+          <a href="https://huggingface.co/spaces/MengMeng1993U/Origami" target="_blank" rel="noopener">[Interactive Demo: Origami]</a>
+        </div>
+      </div>
+
+      <div class="item">
+        <div class="item-header">
+          <div class="item-title">
+            <span class="venue-badge">CCF-A · Under Review</span>
+            <span data-zh>消费级多卡 PCIe 互联场景下的低延迟 MoE 大模型推理优化系统（学生第一作者在投）</span>
+            <span data-en>Low-Latency MoE Serving System on Commodity PCIe Multi-GPU Servers (First Student Author)</span>
+          </div>
+          <div class="item-meta"><span data-zh>CCF-A 类国际顶会在投</span><span data-en>CCF-A Conference</span></div>
+        </div>
+      </div>
+
+      <div class="item">
+        <div class="item-header">
+          <div class="item-title">
+            <span class="venue-badge">CCF-A · Under Review</span>
+            <span data-zh>面向手机端侧受限内存与 UFS 闪存的 MoE 专家加载与低延迟解码系统（第一作者在投）</span>
+            <span data-en>Flash-Aware Expert Loading and Low-Latency MoE Decoding on Smartphones (First Author)</span>
+          </div>
+          <div class="item-meta"><span data-zh>CCF-A 类国际顶会在投</span><span data-en>CCF-A Conference</span></div>
+        </div>
       </div>
     </section>
 
@@ -97,21 +125,43 @@
 
       <div class="item">
         <div class="item-header">
-          <div class="item-title" data-zh>端侧 30B 稀疏 MoE 大模型闪存流式推理与低比特算子引擎</div>
-          <div class="item-title" data-en>On-Device 30B Sparse MoE Flash-Streaming Runtime &amp; Low-Bit Kernel Engine</div>
+          <div class="item-title" data-zh>面向手机端侧受限内存与闪存的 30B 稀疏 MoE 高效解码系统</div>
+          <div class="item-title" data-en>Flash-Aware 30B Sparse MoE Decoding &amp; Low-Bit Kernel Engine on Smartphones</div>
           <div class="item-meta">2026</div>
         </div>
-        <div class="item-subtitle" data-zh>C++ / ARMv9 NEON &amp; I8MM / Linux O_DIRECT Storage Stack / llama.cpp 深度定制</div>
-        <div class="item-subtitle" data-en>C++ / ARMv9 NEON &amp; I8MM / Linux O_DIRECT Storage Stack / Custom llama.cpp Runtime</div>
+        <div class="item-subtitle" data-zh>一作主导 · llama.cpp / C++ / ARMv9 NEON &amp; I8MM / Android O_DIRECT Storage Stack</div>
+        <div class="item-subtitle" data-en>First Author · llama.cpp / C++ / ARMv9 NEON &amp; I8MM / Android O_DIRECT Storage Stack</div>
         <ul data-zh>
-          <li><strong>受限内存端侧流式架构：</strong>在商用智能手机（骁龙旗舰移动平台）上以受限专家缓存池预算流畅部署并运行 <strong>30B 级稀疏 MoE 大模型</strong>，通过 UFS 闪存按需流式加载突破端侧内存上限，实现低延迟流畅解码且全程 0 次 Decode Major Page Fault。</li>
-          <li><strong>连续专家存储与零双缓存 I/O 管线：</strong>将单专家 Gate/Up/Down 三矩阵重排为 4 KB 页对齐的 Expert-Major 连续块，结合 <code>O_DIRECT</code> + <code>pread</code> 绕过系统页缓存污染；构建 Prefill 分层双缓冲与 Decode 统一专家池交接、衰减热度层配额淘汰，以及预测/准入/真实需求三账本分离的前瞻预取与离线轨迹回放仿真器。</li>
-          <li><strong>激活校准低比特量化与无损 SIMD/LUT 算子：</strong>基于大规模真实激活 Token 完成超低比特与混合精度校准；定制逐位精确对齐（Bit-Exact）的 ARM NEON 单 Token 重建算子、Gate/Up 共享输入量化与 LUT 查表内核、多 Token I8MM Prefill Panel 及动态行窃取调度，建立锁频温控与 Perfetto 硬件轨迹对齐的 ABBA 评测基准。</li>
+          <li><strong>端侧闪存粒度剖析与连续读取布局：</strong>针对手机统一内存受限、专家常驻 UFS Flash 的核心瓶颈，实测 OnePlus 15 连续直读 8 专家（27 MiB）耗时 10.29 ms、单专家（3.375 MiB）耗时 3.37 ms（均摊从 <strong>3.37 → 1.29 ms/专家</strong>）；设计离线共激活布局搜索（<strong>0.119–0.393 s/层</strong>）与 4 KB 页对齐 Expert-Major 存储布局，将缺失专家聚合为连续读取段。</li>
+          <li><strong>2 GiB 缓存协同与在线联合读取规划：</strong>在严格 2 GiB 专家预算下协同固定热专家池、全局 LRU 与分阶段暂存区，在线规划器结合路由、布局、驻留状态与访问代价联合决策物理读取区间；较 LRU 降低 <strong>20.64%–70.11%</strong> <code>O_DIRECT</code> 直读字节与 <strong>27.46%–72.35%</strong> I/O 次数，同步控制开销仅 <strong>0.86%–2.36%</strong>（0.72–3.75 ms/token）。</li>
+          <li><strong>投影就绪流水执行器与低比特算子优化：</strong>基于 <code>llama.cpp</code> 实现校验的严格 <code>O_DIRECT</code> 专家存储（绕过页缓存污染），将缺失专家拆分为 Gate/Up 前缀与 Down 尾段由双路并发 <code>pread</code> 读取，配合 6 计算线程（3 组双线程动态领取）在前缀到达后即启动 Up/Gate 与原生 SwiGLU 并交叠 Down 加载，并定制逐位精确（Bit-Exact）ARM NEON / I8MM / LUT 查表算子；同字节下再降 TPOT <strong>12.31%–14.10%</strong>（OnePlus）与 <strong>15.90%–24.70%</strong>（vivo）。</li>
+          <li><strong>跨双旗舰手机端到端实测：</strong>在 OnePlus 15 与 vivo（MT6993，Android 16）上以 Q4_K_M 评测 OLMoE-0125、DeepSeek-V2-Lite 与 Qwen3-30B-A3B（覆盖 GSM8K / LCC / GovReport 全部 24 组配置），较 <code>moe-cache</code> 分别取得 <strong>3.46× / 2.82× / 4.57×</strong>（OnePlus）与 <strong>1.64× / 1.36× / 2.18×</strong>（vivo）解码加速，GSM8K、IFEval、HellaSwag 精度降幅均 <strong>&lt;3 个百分点</strong>。</li>
         </ul>
         <ul data-en>
-          <li><strong>Memory-Bounded Edge MoE Streaming:</strong> Built a flash-streamed C++ inference runtime deploying a <strong>30B-scale sparse MoE LLM</strong> on a commodity Android smartphone under a tight expert RAM cache budget, achieving fluent low-latency decoding with zero decode major page faults.</li>
-          <li><strong>Contiguous Expert Layout &amp; Direct I/O Pipeline:</strong> Repacked per-expert Gate/Up/Down tensors into 4 KB page-aligned expert-major chunks read via <code>O_DIRECT</code> / <code>pread</code> to eliminate OS page-cache double buffering; built double-buffered prefill-to-decode unified pool handoff, decay-hotness cache eviction, bounded-inflight cross-layer prefetching with split prediction/admission/demand accounting, and trace-driven offline cache simulation.</li>
-          <li><strong>Calibrated Low-Bit Quantization &amp; Bit-Exact ARM Kernels:</strong> Developed activation-weighted calibration for ultra-low-bit and mixed-precision experts; engineered bit-exact ARMv9 NEON / I8MM / T-MAC LUT kernels (shared Gate/Up activation quantization &amp; LUT reuse, multi-token I8MM prefill panels, dynamic row-stealing thread scheduling) verified under frequency-locked Perfetto ABBA benchmarks.</li>
+          <li><strong>Flash Read-Granularity Profiling &amp; Contiguous Layout:</strong> Profiled UFS direct reads on OnePlus 15, showing 8 contiguous experts (27 MiB) take 10.29 ms vs. 3.37 ms for 1 expert (3.375 MiB), cutting amortized latency from <strong>3.37 → 1.29 ms/expert</strong>; designed offline co-activation layout search (<strong>0.119–0.393 s/layer</strong>) and 4 KB page-aligned expert-major layout to pack misses into contiguous Flash runs.</li>
+          <li><strong>2 GiB Caching &amp; Joint Read Planner:</strong> Combined a fixed hot core, global LRU, and phase staging under a strict 2 GiB expert budget with an online planner jointly selecting physical Flash read intervals; reduced <code>O_DIRECT</code> bytes by <strong>20.64%–70.11%</strong> and I/O calls by <strong>27.46%–72.35%</strong> over LRU with only <strong>0.86%–2.36%</strong> control overhead (0.72–3.75 ms/tok).</li>
+          <li><strong>Projection-Ready Executor &amp; Bit-Exact ARM Kernels:</strong> Built a validated <code>O_DIRECT</code> expert store in <code>llama.cpp</code> (bypassing page cache), splitting misses into Gate/Up prefixes and Down suffixes read by 2 concurrent <code>pread</code> threads while 6 compute threads (3 two-thread groups) run Up/Gate + native SwiGLU upon prefix arrival to overlap Down loading, paired with bit-exact ARMv9 NEON / I8MM / LUT kernels; cut mean TPOT by an extra <strong>12.31%–14.10%</strong> (OnePlus) and <strong>15.90%–24.70%</strong> (vivo) at identical read bytes.</li>
+          <li><strong>Cross-Device Smartphone Evaluation:</strong> Evaluated Q4_K_M OLMoE-0125, DeepSeek-V2-Lite, and Qwen3-30B-A3B across 24 configs (GSM8K / LCC / GovReport) on OnePlus 15 and vivo (MT6993, Android 16), achieving <strong>3.46× / 2.82× / 4.57×</strong> (OnePlus) and <strong>1.64× / 1.36× / 2.18×</strong> (vivo) mean decode speedup over <code>moe-cache</code> with <strong>&lt;3 pp</strong> accuracy drop on GSM8K, IFEval, and HellaSwag.</li>
+        </ul>
+      </div>
+
+      <div class="item">
+        <div class="item-header">
+          <div class="item-title" data-zh>面向消费级多卡的 PCIe 感知 MoE 高效推理系统</div>
+          <div class="item-title" data-en>PCIe-Aware MoE Serving System on Commodity Multi-GPU Servers</div>
+          <div class="item-meta">2025 – 2026</div>
+        </div>
+        <div class="item-subtitle" data-zh>学生一作主导 · vLLM / CUDA 自定义算子 / NCCL P2P 异步通信</div>
+        <div class="item-subtitle" data-en>First Student Author · vLLM / Custom CUDA Kernels / Async NCCL P2P</div>
+        <ul data-zh>
+          <li><strong>通信瓶颈剖析与低开销后端：</strong>面向消费级多卡 PCIe/NUMA 服务器（4/8×RTX 5090、8×RTX 4090D），定位到 Chunked Prefill 混合负载下 MoE 跨卡通信占单层耗时高达 <strong>87.8%</strong>；在 vLLM MoE 推理路径中基于自定义 CUDA 算子与 NCCL 点对点异步通信构建高效执行后端，将单层通信耗时降低 <strong>52.4%</strong>（<strong>18.5 → 8.8 ms</strong>）。</li>
+          <li><strong>多模型端到端性能提升：</strong>在 MMLU、GSM8K、LongBench 与 LiveCodeBench 四类基准上对比标准 vLLM 专家并行，实现最高 <strong>2.58×</strong> Prefill 加速（WPT）与 <strong>2.05×</strong> 端到端完成加速（WCT）：Qwen3-30B-A3B（4×5090，BF16）达 <strong>2.52× / 2.05×</strong>，Qwen3-235B-A22B（8×5090，GPTQ-Int4）达 <strong>2.58× / 2.00×</strong>，Qwen3.5-122B-A10B（FP8）达 <strong>2.02× / 1.64×</strong>（吞吐 <strong>20.16 → 34.04 req/s</strong>），DeepSeek-V4-Flash（FP8）达 <strong>1.64× / 1.64×</strong>。</li>
+          <li><strong>跨硬件泛化与精度保持：</strong>在 8×RTX 4090D 集群上对 Qwen3.5-122B 仍取得最高 <strong>1.93×</strong> WPT 与 <strong>1.42×</strong> WCT 加速，全模型跨四类基准精度损失严格控制在 <strong>2% 以内</strong>。</li>
+        </ul>
+        <ul data-en>
+          <li><strong>Bottleneck Profiling &amp; Low-Overhead Backend:</strong> Profiled EP MoE serving on 4/8×RTX 5090 and 8×RTX 4090D PCIe/NUMA servers, finding inter-GPU communication accounts for <strong>87.8%</strong> of MoE-layer latency under chunked prefill; engineered a custom CUDA and asynchronous NCCL P2P backend in vLLM, cutting layer communication latency by <strong>52.4%</strong> (<strong>18.5 → 8.8 ms</strong>).</li>
+          <li><strong>Multi-Model End-to-End Speedups:</strong> Achieved up to <strong>2.58×</strong> WPT and <strong>2.05×</strong> WCT speedups over standard vLLM EP across MMLU, GSM8K, LongBench, and LiveCodeBench: <strong>2.52× / 2.05×</strong> on Qwen3-30B-A3B (4×5090, BF16), <strong>2.58× / 2.00×</strong> on Qwen3-235B-A22B (8×5090, GPTQ-Int4), <strong>2.02× / 1.64×</strong> on Qwen3.5-122B-A10B (FP8; throughput <strong>20.16 → 34.04 req/s</strong>), and <strong>1.64× / 1.64×</strong> on DeepSeek-V4-Flash (FP8).</li>
+          <li><strong>Cross-Hardware Generalization &amp; Quality:</strong> Generalizes to 8×RTX 4090D with up to <strong>1.93×</strong> WPT and <strong>1.42×</strong> WCT speedups on Qwen3.5-122B, keeping task-score degradation strictly within <strong>&lt;2%</strong> across all workloads.</li>
         </ul>
       </div>
 
@@ -140,17 +190,17 @@
 
       <div class="item">
         <div class="item-header">
-          <div class="item-title" data-zh>8×H200 单请求极低延迟 325B 稀疏 MoE 推理优化（九坤投资 × IQuest 总决赛第 8 名）</div>
-          <div class="item-title" data-en>Ultra-Low-Latency 325B Sparse MoE Serving on 8×H200 (8th Place, Ubiquant × IQuest National Finals)</div>
+          <div class="item-title" data-zh>8×H200 单请求极低延迟 325B 稀疏 MoE 推理优化（2026 九坤投资挑战赛第 4 名）</div>
+          <div class="item-title" data-en>Ultra-Low-Latency 325B Sparse MoE Serving on 8×H200 (4th Place Solo, Ubiquant 2026)</div>
           <div class="item-meta">2026.12</div>
         </div>
-        <div class="item-subtitle" data-zh>Hopper GPU / vLLM 插件与自定义 CUDA/Triton 算子 / MTP 投机解码</div>
-        <div class="item-subtitle" data-en>Hopper GPU / vLLM Custom Kernels / MTP Speculative Decoding</div>
+        <div class="item-subtitle" data-zh>单人参赛 · Hopper GPU / vLLM 插件与自定义 CUDA/Triton 算子 / MTP 投机解码</div>
+        <div class="item-subtitle" data-en>Solo Competitor · Hopper GPU / vLLM Custom Kernels / MTP Speculative Decoding</div>
         <ul data-zh>
-          <li>针对 325B 稀疏 MoE 模型（IQuest-Q1，88 层 256 专家选 Top-8，混合全局与滑窗注意力）在 <code>max_inflight ≤ 2</code> 极低并发硬约束下的显存带宽与每步 176 次跨卡同步瓶颈，完成深度推理插件、MTP 投机解码协同与多 Agent 自动化评测工作流构建，获<strong>全国总决赛第 8 名</strong>（北京现场决赛）。</li>
+          <li>针对 325B 稀疏 MoE 推理模型（IQuest-Q1，88 层 256 专家选 Top-8，混合全局与滑窗注意力）在 <code>max_inflight ≤ 2</code> 极低并发硬约束下的显存带宽与每步 176 次跨卡同步瓶颈，独立构建深度推理插件、MTP 投机解码协同与自动化评测工作流，获 <strong>2026 九坤投资大模型性能优化挑战赛全国总决赛第 4 名（单人）</strong>。</li>
         </ul>
         <ul data-en>
-          <li>Optimized <code>max_inflight ≤ 2</code> ultra-low-latency serving for a 325B sparse MoE reasoning model (IQuest-Q1, 88 layers, 256 experts Top-8, hybrid Full/Sliding-Window Attention + MTP speculative decoding) on an 8×H200 NVSwitch node, winning <strong>8th Place in the National Finals</strong> (Beijing).</li>
+          <li>Optimized <code>max_inflight ≤ 2</code> ultra-low-latency serving for a 325B sparse MoE reasoning model (IQuest-Q1, 88 layers, 256 experts Top-8, hybrid Full/Sliding-Window Attention + MTP speculative decoding) on an 8×H200 NVSwitch node, winning <strong>4th Place (Solo) in the 2026 Ubiquant LLM Inference Optimization Challenge National Finals</strong>.</li>
         </ul>
       </div>
 
@@ -200,8 +250,8 @@
     <section id="honors">
       <h2><span data-zh>荣誉与竞赛获奖</span><span data-en>Honors &amp; Awards</span></h2>
       <ul class="compact-list" data-zh>
-        <li><strong>2026</strong> — APNet 2026（CCF-C）学术论文录用（学生第一作者）</li>
-        <li><strong>2026</strong> — 九坤投资 × IQuest 325B 大模型推理加速挑战赛 总决赛第 8 名</li>
+        <li><strong>2026</strong> — 2026 九坤投资大模型性能优化挑战赛 第 4 名（单人，全国总决赛）</li>
+        <li><strong>2026</strong> — ACM APNet 2026（CCF-C）学术论文录用（学生第一作者）</li>
         <li><strong>2026</strong> — 华为软件精英挑战赛 三等奖</li>
         <li><strong>2026</strong> — Agentic4Systems Hackathon 三等奖</li>
         <li><strong>2026</strong> — 书生·国智科探挑战赛 优秀作品奖、社区共创奖</li>
@@ -210,8 +260,8 @@
         <li><strong>2024</strong> — 华为 ASKO3 优秀智能助手奖</li>
       </ul>
       <ul class="compact-list" data-en>
-        <li><strong>2026</strong> — Accepted Paper at APNet 2026 (CCF-C), First Student Author</li>
-        <li><strong>2026</strong> — 8th Place in National Finals, Ubiquant × IQuest 325B LLM Inference Optimization Challenge</li>
+        <li><strong>2026</strong> — 4th Place (Solo), 2026 Ubiquant LLM Inference Optimization Challenge (National Finals)</li>
+        <li><strong>2026</strong> — Accepted Paper at ACM APNet 2026 (CCF-C), First Student Author</li>
         <li><strong>2026</strong> — Third Prize, Huawei Software Elite Challenge</li>
         <li><strong>2026</strong> — Third Prize, Agentic4Systems Hackathon</li>
         <li><strong>2026</strong> — Outstanding Project Award &amp; Community Co-Creation Award, InternLM Science Discovery Challenge</li>
@@ -225,15 +275,15 @@
       <h2><span data-zh>专业技能</span><span data-en>Technical Skills</span></h2>
       <div class="skill-grid">
         <div class="skill-label"><span data-zh>编程语言</span><span data-en>Languages</span></div>
-        <div>C++, C, Rust, Python, Java</div>
+        <div>C++, C, Python, Rust, Java</div>
 
-        <div class="skill-label"><span data-zh>推理系统</span><span data-en>LLM Systems</span></div>
-        <div data-zh><code>llama.cpp</code>（GGUF / 受限内存 MoE 专家流式运行时）、<code>vLLM</code> / <code>vLLM-Ascend</code>、MoE 路由与缓存预取调度、投机解码、模型低比特量化（PTQ / QAT）</div>
-        <div data-en><code>llama.cpp</code> (GGUF / memory-bounded MoE streaming runtimes), <code>vLLM</code> / <code>vLLM-Ascend</code>, MoE routing &amp; cache/prefetch scheduling, speculative decoding, low-bit quantization (PTQ / QAT)</div>
+        <div class="skill-label"><span data-zh>推理与端侧</span><span data-en>Serving &amp; Edge</span></div>
+        <div data-zh><code>vLLM</code> / <code>vLLM-Ascend</code>、<code>llama.cpp</code>、手机受限内存与 UFS Flash 直读流式推理（<code>O_DIRECT</code> / 专家缓存与布局）、专家并行（EP）与 MoE 路由/放置、PCIe/NUMA 通信、NCCL P2P、Chunked Prefill、量化推理（FP8 / GPTQ-Int4 / GGUF Q4_K_M）</div>
+        <div data-en><code>vLLM</code> / <code>vLLM-Ascend</code>, <code>llama.cpp</code>, smartphone UFS Flash streaming (<code>O_DIRECT</code>, expert caching &amp; layout), Expert Parallelism (EP), MoE routing/placement, PCIe/NUMA comm, NCCL P2P, chunked prefill, quantization (FP8 / GPTQ-Int4 / GGUF Q4_K_M)</div>
 
-        <div class="skill-label"><span data-zh>算子与底层</span><span data-en>Kernels &amp; I/O</span></div>
-        <div data-zh>ARMv9 NEON / I8MM / T-MAC LUT 查表算子、昇腾 CANN 算子融合、CUDA / Triton、Linux 存储栈（<code>mmap</code> / <code>preadv</code> / <code>O_DIRECT</code>）、Perfetto / Simpleperf 性能剖析</div>
-        <div data-en>ARMv9 NEON / I8MM / T-MAC LUT kernels, Ascend CANN fused kernels, CUDA / Triton, Linux storage I/O (<code>mmap</code> / <code>preadv</code> / <code>O_DIRECT</code>), Perfetto / Simpleperf profiling</div>
+        <div class="skill-label"><span data-zh>算子与性能</span><span data-en>Kernels &amp; Perf.</span></div>
+        <div data-zh>CUDA 自定义算子与多流重叠、ARMv9 NEON / I8MM / T-MAC LUT 查表算子、昇腾 CANN 算子融合、计算–通信 / 计算–I/O 细粒度流水线、稀疏注意力、FlashAttention、Perfetto / Simpleperf 端到端性能剖析</div>
+        <div data-en>Custom CUDA kernels &amp; multi-stream overlap, ARMv9 NEON / I8MM / T-MAC LUT kernels, Ascend CANN fused kernels, compute–comm &amp; compute–I/O pipelining, sparse attention, FlashAttention, Perfetto / Simpleperf profiling</div>
       </div>
     </section>
 
